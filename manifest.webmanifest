@@ -1,0 +1,23 @@
+{
+  "name": "持ち物チェック",
+  "short_name": "持ち物チェック",
+  "description": "旅行や通勤の持ち物をチェックできるシンプルなWebアプリ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4efe7",
+  "theme_color": "#b65a36",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/apple-touch-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

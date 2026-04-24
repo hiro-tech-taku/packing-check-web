@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>持ち物チェック</title>
+  <meta name="theme-color" content="#b65a36">
+  <meta name="description" content="旅行や通勤向けの持ち物をスマホとPCで確認できるチェックリストアプリ">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div>
+          <p class="eyebrow">Packing checklist</p>
+          <h1>持ち物チェック</h1>
+        </div>
+        <button id="add-list-button" class="primary-button" type="button">リスト追加</button>
+      </div>
+
+      <form id="add-list-form" class="inline-form hidden">
+        <label class="sr-only" for="list-name-input">リスト名</label>
+        <input id="list-name-input" name="name" type="text" maxlength="40" placeholder="例: 旅行用">
+        <div class="inline-actions">
+          <button class="primary-button" type="submit">保存</button>
+          <button id="cancel-list-button" class="secondary-button" type="button">キャンセル</button>
+        </div>
+      </form>
+
+      <nav>
+        <ul id="checklist-list" class="checklist-list"></ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section id="empty-state" class="empty-state hidden">
+        <p class="eyebrow">Start here</p>
+        <h2>最初のリストを作成してください</h2>
+        <p>旅行、通勤、出張など、用途ごとに持ち物を管理できます。</p>
+      </section>
+
+      <section id="detail-view" class="detail-view hidden">
+        <header class="detail-header">
+          <div>
+            <p class="eyebrow">Checklist</p>
+            <h2 id="detail-title"></h2>
+            <p id="detail-progress" class="muted"></p>
+          </div>
+          <div class="header-actions">
+            <button id="reset-items-button" class="secondary-button" type="button">リセット</button>
+            <button id="delete-list-button" class="danger-button" type="button">リスト削除</button>
+          </div>
+        </header>
+
+        <form id="add-item-form" class="item-form">
+          <label class="sr-only" for="item-name-input">持ち物名</label>
+          <input id="item-name-input" name="itemName" type="text" maxlength="60" placeholder="例: 充電器">
+          <button class="primary-button" type="submit">持ち物追加</button>
+        </form>
+
+        <ul id="item-list" class="item-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <template id="checklist-template">
+    <li>
+      <button class="checklist-card" type="button">
+        <span class="checklist-name"></span>
+        <span class="checklist-count"></span>
+      </button>
+    </li>
+  </template>
+
+  <template id="item-template">
+    <li class="item-row">
+      <button class="item-toggle" type="button">
+        <span class="item-icon" aria-hidden="true"></span>
+        <span class="item-name"></span>
+      </button>
+      <button class="item-delete" type="button">削除</button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+      });
+    }
+  </script>
+</body>
+</html>
